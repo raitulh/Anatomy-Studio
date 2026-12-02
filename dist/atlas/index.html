@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#fbf7ee" />
+    <meta name="description" content="Explore the entire body with interactive anatomical layers and a bilingual landmark index."><title>Full Body Atlas</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./atlas.css" />
+    <link rel="stylesheet" href="../workspace.css" />
+    <script type="importmap">
+      { "imports": { "three": "./vendor/three.js" } }
+    </script>
+  </head>
+  <body>
+    <a href="#host" class="skip">Skip to anatomy viewer</a>
+<div class="study-modes"><div class="study-inner">
+<nav aria-label="Anatomy workspaces"><a href="/" >Organ Studio</a><a href="/atlas/" aria-current='page'>Full Body Atlas</a></nav>
+<span class="study-meta">Interactive anatomy for learners</span></div></div>
+    <div class="shell">
+      <aside class="library">
+        <h1>Full Body Atlas</h1><p class="index-summary">2,234 structures · 13 layers<br>47 English / বাংলা landmarks</p>
+        <label for="search">Find a structure</label
+        ><input
+          id="search"
+          type="search"
+          placeholder="Search English / বাংলা"
+          autocomplete="off"
+        />
+        <div class="line">
+          <h2>Structure index</h2>
+          <small id="count"></small>
+        </div>
+        <nav class="tabs" aria-label="Structure lists">
+          <button data-tab="landmarks" aria-pressed="true">Landmarks</button
+          ><button data-tab="all">All structures</button
+          ><button data-tab="saved">Saved</button>
+        </nav>
+        <div id="results"></div>
+        <button id="more" hidden>Show more</button>
+      </aside>
+      <main>
+        <div class="line heading">
+          <div>
+            <p class="kicker">Full Body Atlas</p>
+            <h2 id="scene-title">Whole body</h2>
+          </div>
+          <div class="region-controls"><select id="region" aria-label="Anatomical region"></select><button id="credits-open" type="button" class="with-icon"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#info"></use></svg><span>Model credits</span></button></div>
+        </div>
+        <section class="stage" aria-label="3D anatomy viewer">
+          <div
+            id="host"
+            tabindex="0"
+            aria-label="3D model. Drag to orbit, pinch or scroll to zoom. Camera buttons are available."
+          ></div>
+          <div class="views" aria-label="Camera orientation">
+            <button data-view="front" aria-pressed="true">Front</button
+            ><button data-view="back">Back</button
+            ><button data-view="left">Left</button
+            ><button data-view="right">Right</button>
+          </div>
+          <div id="status" role="status">Loading anatomy…</div>
+          <div id="fallback" hidden>
+            <img
+              src="./data/reference.webp"
+              alt="Front view of the reference skeleton, lungs and heart"
+            />
+            <p>
+              3D is unavailable. Explore the reference using the structure
+              index.
+            </p>
+          </div>
+          <span class="mode-hint" id="render-mode" hidden title="Interactive 3D drawn in software when graphics acceleration is unavailable">Compatibility 3D</span>
+          <span class="hint">Drag to rotate · Pinch or scroll to zoom</span>
+          <div class="zoom">
+            <button id="in" aria-label="Zoom in" class="icon-button"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#plus"></use></svg></button
+            ><button id="out" aria-label="Zoom out" class="icon-button"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#minus"></use></svg></button
+            ><button id="reset" aria-label="Reset view" class="icon-button"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#reset"></use></svg></button>
+          </div>
+        </section>
+        <div class="actions toolbar">
+          <button
+            id="layers-toggle"
+            aria-expanded="false"
+            aria-controls="layers" class="with-icon"
+          >
+            <svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#layer"></use></svg><span>Layers</span></button
+          ><button id="undo" disabled class="with-icon"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#undo"></use></svg><span>Undo</span></button
+          ><button id="lesson-open" class="with-icon"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#book"></use></svg><span>Thorax lesson</span></button
+          ><button id="quiz-open" class="primary with-icon"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#quiz"></use></svg><span>Study quiz</span></button>
+        </div>
+        <section id="layers" class="panel" hidden>
+          <h3>Visible layers</h3>
+          <div id="layer-list"></div>
+        </section>
+        <section id="lesson" class="panel" hidden aria-live="polite"></section>
+        <section id="quiz" class="panel" hidden aria-live="polite"></section>
+        <section id="detail" class="panel" aria-live="polite"></section>
+      </main>
+    </div>
+    <footer class="atlas-footer">Educational use only. Models are adapted from BodyParts3D.</footer>
+    <dialog id="credits">
+      <div class="line">
+        <h2>Model credits</h2>
+        <button id="credits-close" aria-label="Close credits" class="icon-button"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#close"></use></svg></button>
+      </div>
+      <p>
+        BodyParts3D, © The Database Center for Life Science licensed under CC
+        Attribution 4.0 International.
+      </p>
+      <p>
+        Original 4.0 meshes simplified, converted to metres and grouped into
+        display layers for this educational viewer. Bengali names are provided
+        for selected landmarks.
+      </p>
+      <p>
+        <a
+          href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html"
+          >Original dataset</a
+        >
+        · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ·
+        <a href="./vendor/THREE-LICENSE.txt">Three.js license</a>
+      </p>
+    </dialog>
+    <noscript
+      >Enable JavaScript for the interactive atlas.
+      <a href="./data/reference.webp">Open the reference image</a>.</noscript
+    >
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
